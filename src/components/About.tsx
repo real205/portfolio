@@ -71,7 +71,7 @@ export default function About() {
             whileInView={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.6 }}
             viewport={{ once: true }}
-            className="flex flex-col items-center justify-center pt-8 lg:pt-0 border-t lg:border-t-0 lg:border-l border-gray-700"
+            className="flex flex-col items-center justify-center lg:border-l border-gray-700"
           >
             <BarChart3 className="w-14 h-14 sm:w-16 sm:h-16 text-white mb-4" />
             <h3 className="text-lg sm:text-xl font-semibold text-gray-200 mb-2">
