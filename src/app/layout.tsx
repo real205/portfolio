@@ -11,8 +11,18 @@ const barlowCondensed = Barlow_Condensed({
 });
 
 export const metadata: Metadata = {
-  title: "Portfolio",
-  description: "Personal portfolio website",
+  metadataBase: new URL("https://vercel.app"),
+  title: "한상헌 | 프론트엔드 개발자 포트폴리오",
+  description: "React, Next.js, TypeScript 기반의 웹 서비스를 구축하는 10년 차 프론트엔드 개발자 한상헌의 포트폴리오입니다.",
+  keywords: ["프론트엔드 개발자", "한상헌", "React", "Next.js", "TypeScript", "웹 퍼블리셔", "포트폴리오"],
+  openGraph: {
+    title: "한상헌 | Frontend Developer Portfolio",
+    description: "사용자 중심의 UI/UX와 퍼포먼스를 설계하는 프론트엔드 개발자 포트폴리오",
+    url: "https://vercel.app",
+    siteName: "HAHN.DEV",
+    locale: "ko_KR",
+    type: "website",
+  },
 };
 
 export default function RootLayout({
