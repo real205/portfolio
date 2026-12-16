@@ -4,8 +4,8 @@ import { motion } from "framer-motion";
 
 // 서버와 클라이언트에서 동일하게 계산되면서도 시각적으로 랜덤하게 흩뿌려지는 좌표 생성
 const PARTICLES = Array.from({ length: 20 }, (_, i) => ({
-  left: ((i * 37) % 100),
-  top: ((i * 53) % 100),
+  left: (i * 37) % 100,
+  top: (i * 53) % 100,
   y: ((i * 71) % 200) - 100,
   x: ((i * 89) % 200) - 100,
   duration: (i % 10) + 10,
@@ -13,7 +13,10 @@ const PARTICLES = Array.from({ length: 20 }, (_, i) => ({
 
 export default function Hero() {
   return (
-    <section id="hero" className="relative min-h-screen flex items-center justify-center overflow-hidden bg-black">
+    <section
+      id="hero"
+      className="relative min-h-screen flex items-center justify-center overflow-hidden bg-black"
+    >
       {/* Background Video */}
       <div className="absolute inset-0 overflow-hidden">
         <video
@@ -21,10 +24,14 @@ export default function Hero() {
           loop
           muted
           playsInline
+          onError={(e) => {
+            e.currentTarget.style.display = "none";
+          }}
           className="absolute w-full h-full object-cover"
         >
           <source src="/videos/main.mp4" type="video/mp4" />
         </video>
+
         <div className="absolute inset-0 bg-gradient-to-r from-black/70 via-transparent to-transparent" />
       </div>
 
@@ -88,7 +95,8 @@ export default function Hero() {
               animate={{ opacity: 1 }}
               transition={{ duration: 0.6, delay: 0.6 }}
             >
-              React · Next.js · TypeScript<br className="sm:hidden" /> HTML · CSS · JavaScript
+              React · Next.js · TypeScript
+              <br className="sm:hidden" /> HTML · CSS · JavaScript
             </motion.p>
 
             <motion.div

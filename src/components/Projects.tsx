@@ -2,10 +2,12 @@
 
 import { useLayoutEffect, useRef } from "react";
 import Image from "next/image";
-import { gsap } from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/dist/ScrollTrigger";
 
-gsap.registerPlugin(ScrollTrigger);
+if (typeof window !== "undefined") {
+  gsap.registerPlugin(ScrollTrigger);
+}
 
 export default function Projects() {
   const sectionRef = useRef<HTMLDivElement>(null);
@@ -18,15 +20,18 @@ export default function Projects() {
 
     const mm = gsap.matchMedia();
 
-    // 768px 이상(태블릿/데스크톱)에서만 가로 스크롤 실행
+    // 768px 이상에서만 가로 스크롤 실행
     mm.add("(min-width: 768px)", () => {
+      const getScrollAmount = () =>
+        -(horizontal.scrollWidth - document.documentElement.clientWidth);
+
       gsap.to(horizontal, {
-        x: () => -(horizontal.scrollWidth - document.documentElement.clientWidth),
+        x: getScrollAmount,
         ease: "none",
         scrollTrigger: {
           trigger: section,
           start: "top top",
-          end: () => `+=${horizontal.scrollWidth - document.documentElement.clientWidth}`,
+          end: () => `+=${Math.abs(getScrollAmount())}`,
           pin: true,
           scrub: 1,
           anticipatePin: 1,
@@ -42,7 +47,7 @@ export default function Projects() {
     <section
       ref={sectionRef}
       id="projects"
-      className="relative bg-gray-50 dark:bg-gray-900 text-white min-h-screen md:h-screen flex flex-col justify-center overflow-x-hidden md:overflow-visible"
+      className="relative bg-gray-50 dark:bg-gray-900 text-white min-h-screen md:h-screen flex flex-col justify-center overflow-x-hidden"
     >
       {/* 상단 타이틀 */}
       <div className="w-full bg-gray-50/90 dark:bg-gray-900/90 backdrop-blur-sm">
