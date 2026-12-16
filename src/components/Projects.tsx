@@ -81,7 +81,7 @@ export default function Projects() {
 <section
   ref={sectionRef}
   id="projects"
-  className="relative bg-gray-50 dark:bg-gray-900 text-white min-h-screen md:h-screen overflow-x-hidden md:overflow-visible"
+  className="relative bg-gray-50 dark:bg-gray-900 text-white min-h-screen md:h-screen overflow-hidden"
 >
         <div className="w-full bg-gray-50/90 dark:bg-gray-900/90 backdrop-blur-sm">
           <div className="px-4 sm:px-6 md:px-10 pt-20 sm:pt-24 md:pt-12 pb-6 sm:pb-8 md:pb-10 flex flex-col sm:flex-row sm:items-end justify-between gap-2">
