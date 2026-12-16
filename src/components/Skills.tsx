@@ -76,7 +76,7 @@ export default function Skills() {
 
         {/* 설명 */}
         <motion.div
-          className="mt-16 max-w-3xl mx-auto text-center text-gray-600 dark:text-gray-300 text-lg"
+          className="py-16 max-w-3xl mx-auto text-center text-gray-600 dark:text-gray-300 text-lg"
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
