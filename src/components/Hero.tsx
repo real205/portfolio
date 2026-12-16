@@ -2,6 +2,15 @@
 
 import { motion } from "framer-motion";
 
+// 서버와 클라이언트에서 동일하게 계산되면서도 시각적으로 랜덤하게 흩뿌려지는 좌표 생성
+const PARTICLES = Array.from({ length: 20 }, (_, i) => ({
+  left: ((i * 37) % 100),
+  top: ((i * 53) % 100),
+  y: ((i * 71) % 200) - 100,
+  x: ((i * 89) % 200) - 100,
+  duration: (i % 10) + 10,
+}));
+
 export default function Hero() {
   return (
     <section id="hero" className="relative min-h-screen flex items-center justify-center overflow-hidden bg-black">
@@ -16,27 +25,26 @@ export default function Hero() {
         >
           <source src="/videos/main.mp4" type="video/mp4" />
         </video>
-        {/* stronger left-to-right overlay for better left-aligned content contrast */}
         <div className="absolute inset-0 bg-gradient-to-r from-black/70 via-transparent to-transparent" />
       </div>
 
       {/* Animated particles */}
       <div className="absolute inset-0 overflow-hidden pointer-events-none">
-        {[...Array(20)].map((_, i) => (
+        {PARTICLES.map((particle, i) => (
           <motion.div
             key={i}
             className="absolute w-2 h-2 bg-blue-400/30 rounded-full"
             style={{
-              left: `${Math.random() * 100}%`,
-              top: `${Math.random() * 100}%`,
+              left: `${particle.left}%`,
+              top: `${particle.top}%`,
             }}
             animate={{
-              y: [0, Math.random() * 200 - 100],
-              x: [0, Math.random() * 200 - 100],
+              y: [0, particle.y],
+              x: [0, particle.x],
               opacity: [0.3, 0.7, 0.3],
             }}
             transition={{
-              duration: Math.random() * 10 + 10,
+              duration: particle.duration,
               repeat: Infinity,
               ease: "linear",
             }}

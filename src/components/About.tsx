@@ -2,6 +2,7 @@
 
 import { motion } from "framer-motion";
 import { BarChart3 } from "lucide-react";
+import Image from "next/image";
 
 export default function About() {
   const stats = [
@@ -112,26 +113,38 @@ export default function About() {
           </h3>
 
           {/* Partner Logos */}
-          <div className="flex flex-wrap justify-center items-center gap-20 opacity-80 bg-white py-10 rounded-2xl">
-            <img
+ <div className="flex flex-wrap justify-center items-center gap-20 opacity-80 bg-white py-10 rounded-2xl">
+            <Image
               src="/images/samsung.svg"
               alt="Samsung"
-              className="max-h-12 w-full sm:max-w-[180px]"
+              width={0}
+              height={0}
+              sizes="180px"
+              className="max-h-12 w-full sm:max-w-[180px] h-auto object-contain"
             />
-            <img
+            <Image
               src="/images/lgensol.png"
               alt="LG Energy Solution"
-              className="max-h-12 w-[80%] sm:max-w-[180px]"
+              width={0}
+              height={0}
+              sizes="180px"
+              className="max-h-12 w-[80%] sm:max-w-[180px] h-auto object-contain"
             />
-            <img
+            <Image
               src="/images/skcnc.png"
               alt="SK C&C"
-              className="max-h-[130px] w-auto sm:max-w-[180px] sm:max-h-[110px]"
+              width={0}
+              height={0}
+              sizes="180px"
+              className="max-h-[130px] w-auto sm:max-w-[180px] sm:max-h-[110px] object-contain"
             />
-            <img
+            <Image
               src="/images/shinhancard.png"
               alt="SHINHAN CARD"
-              className="max-h-[130px] w-auto sm:max-w-[180px] sm:max-h-[110px]"
+              width={0}
+              height={0}
+              sizes="180px"
+              className="max-h-[130px] w-auto sm:max-w-[180px] sm:max-h-[110px] object-contain"
             />
           </div>
         </motion.div>
