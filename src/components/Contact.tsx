@@ -6,7 +6,9 @@ export default function Contact() {
   const [loading, setLoading] = useState(false);
   const [status, setStatus] = useState("");
 
-  const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
+  const handleChange = (
+    e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>,
+  ) => {
     setForm({ ...form, [e.target.name]: e.target.value });
   };
 
@@ -16,10 +18,18 @@ export default function Contact() {
     setStatus("");
 
     try {
-      const res = await fetch("/api/send-email", {
+      const res = await fetch("https://api.web3forms.com/submit", {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(form),
+        headers: {
+          "Content-Type": "application/json",
+          Accept: "application/json",
+        },
+        body: JSON.stringify({
+          access_key: "55d0727b-d30b-465f-a956-c032ac2a5339",
+          name: form.name,
+          email: form.email,
+          message: form.message,
+        }),
       });
 
       const data = await res.json();
@@ -38,7 +48,10 @@ export default function Contact() {
   };
 
   return (
-    <section id="contact" className="min-h-screen flex items-center bg-white dark:bg-gray-900 py-12 sm:py-16 md:py-20 overflow-hidden">
+    <section
+      id="contact"
+      className="min-h-screen flex items-center bg-white dark:bg-gray-900 py-12 sm:py-16 md:py-20 overflow-hidden"
+    >
       <div className="container mx-auto px-4 sm:px-6">
         <h2 className="barlow-condensed-medium uppercase text-4xl sm:text-6xl md:text-7xl lg:text-8xl xl:text-9xl text-center mb-6 sm:mb-8 md:mb-10 lg:mb-12 text-gray-900 dark:text-white break-words">
           Contact
@@ -80,7 +93,9 @@ export default function Contact() {
 
           {/* 오른쪽 폼 */}
           <div className="p-6 sm:p-8 rounded-xl bg-gradient-to-br from-blue-600 to-purple-600 text-white shadow-xl">
-            <h3 className="text-lg sm:text-xl font-semibold mb-2 sm:mb-3">Send a message</h3>
+            <h3 className="text-lg sm:text-xl font-semibold mb-2 sm:mb-3">
+              Send a message
+            </h3>
             <form className="space-y-4" onSubmit={handleSubmit}>
               <div>
                 <label className="block text-sm mb-1">Name</label>
