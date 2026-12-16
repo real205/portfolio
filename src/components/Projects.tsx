@@ -1,6 +1,7 @@
 "use client";
 
 import { useLayoutEffect, useRef } from "react";
+import Image from "next/image";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 
@@ -15,57 +16,60 @@ export default function Projects() {
     const horizontal = horizontalRef.current;
     if (!section || !horizontal) return;
 
-    // 모바일에서는 가로 스크롤 비활성화 (768px 미만)
-    if (window.innerWidth < 768) return;
+    const mm = gsap.matchMedia();
 
-    const totalWidth =
-      horizontal.scrollWidth - document.documentElement.clientWidth;
-
-    const ctx = gsap.context(() => {
+    // 768px 이상(태블릿/데스크톱)에서만 가로 스크롤 실행
+    mm.add("(min-width: 768px)", () => {
       gsap.to(horizontal, {
-        x: () => -totalWidth,
+        x: () => -(horizontal.scrollWidth - document.documentElement.clientWidth),
         ease: "none",
         scrollTrigger: {
           trigger: section,
           start: "top top",
-          end: () => `+=${totalWidth}`,
+          end: () => `+=${horizontal.scrollWidth - document.documentElement.clientWidth}`,
           pin: true,
-          scrub: true,
+          scrub: 1,
           anticipatePin: 1,
+          invalidateOnRefresh: true,
         },
       });
-    }, section);
+    });
 
-    return () => ctx.revert();
+    return () => mm.revert();
   }, []);
 
   return (
     <section
       ref={sectionRef}
       id="projects"
-      className="relative bg-gray-50 dark:bg-gray-900 text-white min-h-screen md:h-screen overflow-x-hidden md:overflow-visible"
+      className="relative bg-gray-50 dark:bg-gray-900 text-white min-h-screen md:h-screen flex flex-col justify-center overflow-x-hidden md:overflow-visible"
     >
-      {/* 상단 고정 타이틀 */}
-      <div className="w-full bg-gray-50/90 dark:bg-gray-900/90 backdrop-blur-sm overflow-x-hidden">
-        <h2 className="barlow-condensed-medium uppercase text-4xl sm:text-6xl md:text-7xl lg:text-8xl xl:text-9xl px-4 sm:px-6 md:px-10 pt-20 sm:pt-24 md:pt-32 lg:pt-40 pb-8 sm:pb-12 md:pb-16 lg:pb-20 font-extrabold text-gray-900 dark:text-white opacity-60 break-words">
+      {/* 상단 타이틀 */}
+      <div className="w-full bg-gray-50/90 dark:bg-gray-900/90 backdrop-blur-sm">
+        <h2 className="barlow-condensed-medium uppercase text-4xl sm:text-6xl md:text-7xl lg:text-8xl xl:text-9xl px-4 sm:px-6 md:px-10 pt-20 sm:pt-24 md:pt-12 pb-6 sm:pb-8 md:pb-10 font-extrabold text-gray-900 dark:text-white opacity-60 break-words">
           Projects
         </h2>
       </div>
 
-      {/* 가로 스크롤 영역 (데스크톱) / 세로 그리드 (모바일) */}
-      <div ref={horizontalRef} className="flex flex-col md:flex-row items-stretch md:items-center px-4 sm:px-6 md:px-10 gap-6 md:gap-0 py-8 md:py-0">
+      {/* 가로 스크롤 영역 (데스크톱) / 세로 나열 (모바일) */}
+      <div
+        ref={horizontalRef}
+        className="flex flex-col md:flex-row items-stretch md:items-center px-4 sm:px-6 md:px-10 gap-6 md:gap-0 pb-16 md:pb-0 w-full md:w-max"
+      >
         {projects.map((project) => (
           <div
             key={project.id}
-            className="shrink-0 w-full md:w-[65vw] lg:w-[55vw] bg-white dark:bg-gray-800 rounded-2xl shadow-2xl overflow-hidden mx-0 md:mx-[3vw]"
+            className="shrink-0 w-full md:w-[65vw] lg:w-[50vw] max-w-3xl bg-white dark:bg-gray-800 rounded-2xl shadow-2xl overflow-hidden mx-0 md:mx-[2.5vw]"
           >
-            <div className="relative h-[50vh] sm:h-[55vh] md:h-[50vh] lg:h-[55vh] overflow-hidden bg-gray-100 dark:bg-gray-700">
-              <img
+            <div className="relative h-[45vh] sm:h-[50vh] md:h-[52vh] overflow-hidden bg-gray-100 dark:bg-gray-700">
+              <Image
                 src={project.image}
                 alt={project.title}
-                className="w-full h-full object-cover"
+                fill
+                sizes="(max-width: 768px) 100vw, 60vw"
+                className="object-cover"
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent flex items-end p-4 sm:p-6 md:p-8">
+              <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/30 to-transparent flex items-end p-5 sm:p-6 md:p-8">
                 <div className="w-full">
                   <div className="text-xs sm:text-sm text-white/80 mb-1">
                     {project.client}
@@ -73,20 +77,20 @@ export default function Projects() {
                   <h3 className="text-lg sm:text-xl md:text-2xl lg:text-3xl font-extrabold text-white leading-tight mb-2 break-words">
                     {project.title}
                   </h3>
-                  <p className="text-xs sm:text-sm text-white/70 mt-2 sm:mt-3 max-w-lg line-clamp-2 sm:line-clamp-3">
+                  <p className="text-xs sm:text-sm text-white/80 mt-2 sm:mt-3 max-w-lg line-clamp-2 sm:line-clamp-3">
                     {project.description}
                   </p>
-                  <div className="mt-2 sm:mt-3 md:mt-4 flex flex-wrap gap-1.5 sm:gap-2">
+                  <div className="mt-3 sm:mt-4 flex flex-wrap gap-1.5 sm:gap-2">
                     {project.tech.map((tech, i) => (
                       <span
                         key={i}
-                        className="px-2 sm:px-3 py-0.5 sm:py-1 bg-white/10 text-white text-xs sm:text-sm rounded-full"
+                        className="px-2.5 py-0.5 sm:py-1 bg-white/15 backdrop-blur-xs text-white text-xs sm:text-sm rounded-full"
                       >
                         {tech}
                       </span>
                     ))}
                   </div>
-                  <p className="text-white/50 mt-2 sm:mt-3 md:mt-4 text-xs">
+                  <p className="text-white/60 mt-3 text-xs">
                     {project.period}
                   </p>
                 </div>
@@ -111,7 +115,7 @@ const projects = [
     image:
       "https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=800&q=80",
   },
-    {
+  {
     id: 2,
     title: "LG 에너지솔루션 비셀체크 어드민",
     period: "2025.07 ~ 2025.10",
