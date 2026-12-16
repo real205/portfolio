@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import "./globals.css";
 import { Barlow_Condensed } from "next/font/google";
 import Header from "@/components/Header";
+import ScrollToTop from "@/components/ScrollToTop";
 
 const barlowCondensed = Barlow_Condensed({
   subsets: ["latin"],
@@ -35,6 +36,7 @@ export default function RootLayout({
       <body className="antialiased overflow-x-hidden">
         <Header />
         <div className="pt-16">{children}</div>
+        <ScrollToTop /> {/* 2. 맨 위로 버튼 추가 */}
       </body>
     </html>
   );

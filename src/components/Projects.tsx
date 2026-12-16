@@ -269,7 +269,7 @@ const projects: ProjectItem[] = [
   {
     id: 1,
     title: "신한카드 신규페이지 구축 및 이벤트 페이지 운영",
-    period: "2025.12 ~ 2026.10",
+    period: "2025.12 ~ 2026.12",
     description:
       "신한카드 신규페이지 구축 및 이벤트 페이지 운영. CMS 기반 웹사이트 구축 및 유지보수, 이벤트 페이지 제작 및 운영",
     tech: ["HTML", "CSS", "JavaScript", "GitLab", "Figma", "CMS"],
